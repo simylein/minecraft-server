@@ -42,7 +42,7 @@ while true; do
 			timeStamp=$(date +"%H:%M:%S")
 			if tail -1 screen.log | grep -q "joined the game"; then
 				welcomeMessage=${welcome[$index]}
-				player=$(tail -1 screen.log | grep -oP '.*?(?=joined the game)' | cut -d ' ' -f 4- | sed 's/.$//')
+				player=$(tail -1 screen.log | grep -oP '\w+(?= joined the game)')
 				TellrawWelcome "${welcomeMessage}" "${player}" "player ${player} joined at ${timeStamp}"
 			fi
 		fi
