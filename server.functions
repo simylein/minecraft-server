@@ -236,36 +236,36 @@ function CheckExecutable {
 # prints input to screen with script format
 function TellrawScript {
 	if [[ $# -eq 1 ]]; then
-		Screen "tellraw @a [\"\",{\"text\":\"[Script] \",\"color\":\"blue\"},{\"text\":\"${1}\"}]"
+		Screen "tellraw @a [\"\",{text:\"[Script] \",color:blue},{text:\"${1}\"}]"
 	else
-		Screen "tellraw @a [\"\",{\"text\":\"[Script] \",\"color\":\"blue\"},{\"text\":\"${1}\",\"hoverEvent\":{\"action\":\"show_text\",\"value\":{\"text\":\"\",\"extra\":[{\"text\":\"${2}\"}]}}}]"
+		Screen "tellraw @a [\"\",{text:\"[Script] \",color:blue},{text:\"${1}\",hover_event:{action:show_text,value:\"${2}\"}}]"
 	fi
 }
 
 # prints input to screen with backup format and color
 function TellrawBackup {
 	if [[ $# -eq 2 ]]; then
-		Screen "tellraw @a [\"\",{\"text\":\"[Backup] \",\"color\":\"blue\"},{\"text\":\"${1}\",\"color\":\"${2}\"}]"
+		Screen "tellraw @a [\"\",{text:\"[Backup] \",color:blue},{text:\"${1}\",color:${2}}]"
 	else
-		Screen "tellraw @a [\"\",{\"text\":\"[Backup] \",\"color\":\"blue\"},{\"text\":\"${1}\",\"color\":\"${2}\",\"hoverEvent\":{\"action\":\"show_text\",\"value\":{\"text\":\"\",\"extra\":[{\"text\":\"${3}\"}]}}}]"
+		Screen "tellraw @a [\"\",{text:\"[Backup] \",color:blue},{text:\"${1}\",color:${2},hover_event:{action:show_text,value:\"${3}\"}}]"
 	fi
 }
 
 # prints input to screen at given player
 function TellrawPlayer {
 	if [[ $# -eq 2 ]]; then
-		Screen "tellraw ${1} [\"\",{\"text\":\"[Script] \",\"color\":\"blue\"},{\"text\":\"${2}\"}]"
+		Screen "tellraw ${1} [\"\",{text:\"[Script] \",color:blue},{text:\"${2}\"}]"
 	else
-		Screen "tellraw ${1} [\"\",{\"text\":\"[Script] \",\"color\":\"blue\"},{\"text\":\"${2} \"},{\"text\":\"${3}\",\"color\":\"${4}\"}]"
+		Screen "tellraw ${1} [\"\",{text:\"[Script] \",color:blue},{text:\"${2} \"},{text:\"${3}\",color:${4}}]"
 	fi
 }
 
 # prints welcome to screen at every player
 function TellrawWelcome {
 	if [[ $# -eq 2 ]]; then
-		Screen "tellraw @a [\"\",{\"text\":\"[Welcome] \",\"color\":\"blue\"},{\"text\":\"${1}\"}],{\"text\":\"${2}\",\"color\":\"green\"}]"
+		Screen "tellraw @a [\"\",{text:\"[Welcome] \",color:blue},{text:\"${1} \"},{text:\"${2}\",color:green}]"
 	else
-		Screen "tellraw @a [\"\",{\"text\":\"[Welcome] \",\"color\":\"blue\"},{\"text\":\"${1} \"},{\"text\":\"${2}\",\"color\":\"green\",\"hoverEvent\":{\"action\":\"show_text\",\"value\":{\"text\":\"\",\"extra\":[{\"text\":\"${3}\"}]}}}]"
+		Screen "tellraw @a [\"\",{text:\"[Welcome] \",color:blue},{text:\"${1} \"},{text:\"${2}\",color:green,hover_event:{action:show_text,value:\"${3}\"}}]"
 	fi
 }
 
@@ -314,7 +314,7 @@ function CheckPublic {
 # performs server start
 function Start {
 	Print "action" "starting server..."
-	screen -dmSL "${serverName}" -Logfile "${screenLog}" java -server "${javaArgs}" -jar "${executableServerFile}" -nogui
+	screen -dmSL "${serverName}" -Logfile "${screenLog}" java -server ${javaArgs} -jar "${executableServerFile}" -nogui
 	screen -r "${serverName}" -X colon "logfile flush 1^M"
 }
 
@@ -566,7 +566,7 @@ function BackupDirectoryIntegrity {
 		Log "info" "creating a new root-backupdirectory with name backups at ${serverDirectory}" "${backupLog}"
 		Print "error" "the root-backupdirectory is missing - your backups are likely gone :("
 		Print "info" "creating a new root-backupdirectory with name backups at ${serverDirectory}"
-		Screen "tellraw @a [\"\",{\"text\":\"[Backup] \",\"color\":\"blue\"},{\"text\":\"error: the root-backupdirectory is missing - your backups are likely gone :(\",\"color\":\"red\",\"hoverEvent\":{\"action\":\"show_text\",\"value\":{\"text\":\"\",\"extra\":[{\"text\":\"reason: backup directory integrity check reports that the root backup directory is missing - the root backup directory has been recreated\"}]}}}]"
+		Screen "tellraw @a [\"\",{text:\"[Backup] \",color:blue},{text:\"error: the root-backupdirectory is missing - your backups are likely gone :(\",color:red,hover_event:{action:show_text,value:\"reason: backup directory integrity check reports that the root backup directory is missing - the root backup directory has been recreated\"}}]"
 		mkdir backups
 	fi
 	declare -a backupCategories=("cached" "hourly" "daily" "weekly" "monthly")
@@ -578,7 +578,7 @@ function BackupDirectoryIntegrity {
 			Log "info" "creating ${backupDirectory}/${backupCategories[${i}]}" "${backupLog}"
 			Print "warn" "the backup-directory ${backupCategories[${i}]} is missing"
 			Print "info" "creating ${backupDirectory}/${backupCategories[${i}]}"
-			Screen "tellraw @a [\"\",{\"text\":\"[Backup] \",\"color\":\"blue\"},{\"text\":\"warn: the ${backupCategories[${i}]} backup category is missing - your ${backupCategories[${i}]} backups are likely gone :/\",\"color\":\"yellow\",\"hoverEvent\":{\"action\":\"show_text\",\"value\":{\"text\":\"\",\"extra\":[{\"text\":\"reason: backup directory integrity check reports that the ${backupCategories[${i}]} backup directory is missing - the ${backupCategories[${i}]} backup directory has been recreated\"}]}}}]"
+			Screen "tellraw @a [\"\",{text:\"[Backup] \",color:blue},{text:\"warn: the ${backupCategories[${i}]} backup category is missing - your ${backupCategories[${i}]} backups are likely gone :/\",color:yellow,hover_event:{action:show_text,value:\"reason: backup directory integrity check reports that the ${backupCategories[${i}]} backup directory is missing - the ${backupCategories[${i}]} backup directory has been recreated\"}}]"
 			cd ${backupDirectory}
 			mkdir ${backupCategories[${i}]}
 			cd ${serverDirectory}
